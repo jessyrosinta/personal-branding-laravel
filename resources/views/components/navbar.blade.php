@@ -10,7 +10,7 @@
 <header class="site-header">
     <div class="container site-header__inner">
         <a class="brand" href="{{ route('home') }}" aria-label="{{ $profile['name'] }}, kembali ke beranda">
-            <img class="brand__mark" src="{{ asset('assets/img/avatar.svg') }}" alt="" width="40" height="40">
+            <x-portrait variant="mark" />
             <span class="brand__name">{{ $profile['name'] }}</span>
         </a>
 

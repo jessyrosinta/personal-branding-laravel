@@ -51,10 +51,10 @@
                 @foreach ($liveProjects as $project)
                     <li class="contact-row">
                         <div>
-                            <p class="contact-row__label">{{ $project['title'] }}</p>
-                            <p class="contact-row__value">{{ $project['url_label'] }}</p>
+                            <p class="contact-row__label">{{ $project->title }}</p>
+                            <p class="contact-row__value">{{ $project->url_label }}</p>
                         </div>
-                        <a class="text-link text-link--external" href="{{ $project['url'] }}" target="_blank" rel="noopener noreferrer">Kunjungi<span aria-hidden="true"> ↗</span><span class="sr-only"> (membuka tab baru)</span></a>
+                        <a class="text-link text-link--external" href="{{ $project->project_url }}" target="_blank" rel="noopener noreferrer">Kunjungi<span aria-hidden="true"> ↗</span><span class="sr-only"> (membuka tab baru)</span></a>
                     </li>
                 @endforeach
             </ul>

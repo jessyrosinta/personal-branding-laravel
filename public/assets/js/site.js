@@ -101,3 +101,22 @@
     window.addEventListener('resize', update);
     update();
 })();
+
+/* Animasi alur berkas dimulai saat bagian itu masuk ke layar */
+(function initDossier() {
+    const dossier = document.querySelector('.dossier');
+    if (!dossier) return;
+
+    if (!('IntersectionObserver' in window)) {
+        dossier.classList.add('is-visible');
+        return;
+    }
+
+    const observer = new IntersectionObserver((entries) => {
+        if (entries.some((entry) => entry.isIntersecting)) {
+            dossier.classList.add('is-visible');
+            observer.disconnect();
+        }
+    }, { threshold: 0.35 });
+    observer.observe(dossier);
+})();

@@ -21,7 +21,7 @@
             <h3>Karya yang sudah online</h3>
             <ul>
                 @foreach ($liveProjects as $project)
-                    <li><a href="{{ $project['url'] }}" target="_blank" rel="noopener noreferrer">{{ $project['url_label'] }}<span class="sr-only"> (membuka tab baru)</span></a></li>
+                    <li><a href="{{ $project->project_url }}" target="_blank" rel="noopener noreferrer">{{ $project->url_label }}<span class="sr-only"> (membuka tab baru)</span></a></li>
                 @endforeach
             </ul>
         </div>
@@ -29,6 +29,11 @@
 
     <div class="container site-footer__bottom">
         <p>© {{ date('Y') }} {{ $profile['name'] }}. Dibangun dengan Laravel dan Blade.</p>
-        <a href="#main-content">Kembali ke atas</a>
+        <p>
+            @if (app()->environment('local') || config('admin.password'))
+                <a href="{{ route('admin.portfolios.index') }}">Kelola konten</a> ·
+            @endif
+            <a href="#main-content">Kembali ke atas</a>
+        </p>
     </div>
 </footer>

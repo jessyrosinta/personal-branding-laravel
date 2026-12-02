@@ -28,6 +28,7 @@
     <x-navbar />
 
     <main id="main-content">
+        <x-flash />
         @yield('content')
     </main>
 

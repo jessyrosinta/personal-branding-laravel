@@ -1,72 +1,60 @@
-# Personal Branding Website
+# Personal Branding Website — AFL-2 Web Development
 
-**AFL-1 Web Development**
+**Nama:** Jessy Rosinta  
+**NIM:** 0706012424022
 
-Nama: Jessy Rosinta  
-NIM: 0706012424022
+## Deskripsi
 
-## Deskripsi Proyek
+Proyek ini merupakan pengembangan website personal branding dari tugas AFL-1 menggunakan Laravel 12. Pada AFL-2, data portofolio dan blog yang sebelumnya berupa data contoh dikembangkan agar dapat dikelola menggunakan database MySQL.
 
-Website ini dibuat untuk memenuhi tugas AFL-1 mata kuliah Web Development dengan menggunakan framework Laravel.
+Website memiliki halaman Beranda, Tentang, Portofolio, Blog, dan Kontak. Tersedia pula halaman admin untuk mengelola portofolio dan artikel.
 
-Website ini berisi profil pribadi, latar belakang pendidikan, pengalaman, portofolio proyek, serta beberapa artikel yang berkaitan dengan teknologi dan pengembangan web.
+## Fitur yang Diterapkan
 
-Melalui website ini, saya mencoba menerapkan materi Laravel yang telah dipelajari, mulai dari routing, controller, view, Blade template, layout, hingga components.
+- **Migration dan Model:** membuat struktur tabel MySQL dan mengelola data melalui Eloquent.
+- **Relationship:** relasi portofolio dengan teknologi, blog dengan kategori, dan blog dengan komentar.
+- **Factory dan Seeder:** membuat data awal sebanyak 15 portofolio, 25 artikel blog, kategori, teknologi, serta komentar dummy.
+- **CRUD:** menambah, menampilkan, mengubah, dan menghapus data portofolio serta blog melalui halaman admin.
+- **Search, Sort, dan Pagination:** mencari, mengurutkan, dan membagi daftar data ke beberapa halaman.
+- **Upload gambar:** mengunggah gambar portofolio dan sampul artikel dengan validasi format dan ukuran maksimal 5 MB.
+- **Blade dan Components:** menampilkan data dinamis dengan tampilan yang konsisten dan responsif.
 
-## Halaman Website
+Tabel utama yang digunakan: `technologies`, `portfolios`, `portfolio_technologies`, `categories`, `blogs`, dan `blog_comments`.
 
-Website ini memiliki beberapa halaman utama:
+## Menjalankan Proyek
 
-1. **Home** – Menampilkan perkenalan singkat, bidang yang diminati, dan beberapa proyek unggulan.
-2. **About** – Berisi informasi tentang diri saya, pendidikan, pengalaman, dan keahlian.
-3. **Portfolio** – Menampilkan empat proyek, termasuk TARA dan Garuda Bersinar, serta dua studi kasus.
-4. **Blog** – Berisi lima artikel mengenai teknologi, pengembangan web, dan pengalaman belajar. Setiap artikel memiliki halaman detail.
-5. **Contact** – Menampilkan informasi kontak dan tautan media sosial profesional.
+Persyaratan: PHP 8.2 atau lebih baru, Composer, dan MySQL.
 
-## Implementasi Laravel
+1. Buat database kosong bernama `jessy_portfolio`.
+2. Buka folder proyek di Terminal dan jalankan:
 
-Beberapa fitur Laravel yang digunakan dalam proyek ini adalah:
-
-- **Routing:** Mengatur alamat URL dan navigasi antarhalaman melalui `routes/web.php`.
-- **Controller:** Menggunakan `PageController.php` untuk mengatur halaman dan data yang ditampilkan.
-- **View dan Blade:** Menggunakan file `.blade.php` untuk menampilkan halaman dengan sintaks seperti `@foreach`, `@if`, dan `{{ }}`.
-- **Layout:** Menggunakan satu layout utama agar tampilan navbar, footer, dan halaman tetap konsisten.
-- **Blade Components:** Digunakan untuk membuat elemen yang dapat dipakai kembali, seperti navbar, tombol, kartu portofolio, dan kartu artikel.
-
-Data profil, portofolio, dan blog disimpan dalam file JSON pada folder `resources/data`, sehingga kontennya dapat diubah tanpa harus mengedit setiap halaman.
-
-## Cara Menjalankan Website
-
-Pastikan PHP minimal versi 8.2 dan Composer sudah terinstal.
-
-Buka terminal pada folder proyek, kemudian jalankan:
-
-```bash
+```
 composer install
 cp .env.example .env
 php artisan key:generate
+```
+
+3. Sesuaikan `DB_DATABASE`, `DB_USERNAME`, dan `DB_PASSWORD` pada `.env`.
+4. Jalankan:
+
+```
+php artisan migrate --seed
+php artisan storage:link
 php artisan serve
 ```
 
-Setelah server berjalan, buka alamat berikut melalui browser:
+Buka `http://127.0.0.1:8000` untuk melihat website. Halaman pengelolaan tersedia di `/admin` dalam lingkungan lokal.
 
-http://127.0.0.1:8000
+Untuk menjalankan pengujian:
 
-Untuk melihat daftar route dan menjalankan pengujian, gunakan:
-
-```bash
-php artisan route:list
+```
 php artisan test
 ```
 
+## Foto Profil
+
+Foto pribadi dapat disimpan dengan nama `foto-jessy.jpg` di folder `public/assets/img/`. Format `.jpeg`, `.png`, dan `.webp` juga didukung dengan nama dasar yang sama. Foto akan ditampilkan pada Beranda, Tentang, dan navbar. Jika belum ada foto, website menggunakan ilustrasi/inisial bawaan.
+
 ## Penggunaan AI
 
-Dalam pengerjaan tugas ini, saya menggunakan AI sebagai alat bantu dalam penyusunan struktur kode, pengembangan tampilan website, dan penerapan fitur Laravel.
-
-Selain itu, seluruh konten artikel pada halaman Blog dibuat menggunakan AI sebagai data dummy untuk memenuhi kebutuhan tugas. Artikel tersebut digunakan sebagai contoh konten dalam penerapan fitur daftar artikel, pengelompokan kategori, dan halaman detail blog.
-
-Penggunaan AI dalam proyek ini juga membantu saya memahami implementasi routing, controller, Blade, layout, dan components pada Laravel.
-
-## Penutup
-
-Melalui tugas ini, saya dapat mempelajari bagaimana Laravel digunakan untuk membangun website dengan struktur yang lebih terorganisasi. Selain sebagai pemenuhan tugas kuliah, website ini juga dapat dikembangkan kembali sebagai portofolio pribadi.
+AI digunakan sebagai alat bantu dalam penyusunan kode dan pembuatan konten dummy artikel blog & portfolio. Konten tersebut digunakan untuk mencoba fitur pengelolaan data pada website.

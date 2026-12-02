@@ -9,7 +9,7 @@
 <section class="section section--tight">
     <div class="container about">
         <aside class="about__card">
-            <img class="about__avatar" src="{{ asset('assets/img/avatar.svg') }}" alt="Avatar {{ $profile['name'] }}" width="160" height="160">
+            <x-portrait variant="card" :alt="'Foto '.$profile['name']" />
             <h2>{{ $profile['name'] }}</h2>
             <p>{{ $profile['role'] }}</p>
             <dl class="about__facts">

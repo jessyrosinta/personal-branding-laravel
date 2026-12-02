@@ -3,14 +3,11 @@
 @section('title', 'Beranda')
 
 @section('content')
-{{-- Hero: perkenalan dan contoh alur berkas TARA --}}
+{{-- Hero: perkenalan dan foto --}}
 <section class="hero">
     <div class="container hero__grid">
         <div class="hero__copy">
-            <div class="hero__who">
-                <img class="avatar" src="{{ asset('assets/img/avatar.svg') }}" alt="Avatar {{ $profile['name'] }}" width="64" height="64">
-                <p><strong>{{ $profile['name'] }}</strong><span>{{ $profile['role'] }}</span></p>
-            </div>
+            <p class="hero__who"><strong>{{ $profile['name'] }}</strong><span>{{ $profile['role'] }}</span></p>
 
             <h1>{{ $profile['headline'] }}</h1>
             <p class="hero__lead">{{ $profile['tagline'] }}</p>
@@ -34,14 +31,37 @@
                     <ul class="live-links">
                         @foreach ($liveProjects as $project)
                             <li>
-                                <a href="{{ $project['url'] }}" target="_blank" rel="noopener noreferrer">
-                                    <span class="live-links__dot" aria-hidden="true"></span>{{ $project['url_label'] }}<span class="sr-only"> (membuka tab baru)</span>
+                                <a href="{{ $project->project_url }}" target="_blank" rel="noopener noreferrer">
+                                    <span class="live-links__dot" aria-hidden="true"></span>{{ $project->url_label }}<span class="sr-only"> (membuka tab baru)</span>
                                 </a>
                             </li>
                         @endforeach
                     </ul>
                 </div>
             </div>
+        </div>
+
+        <figure class="hero__portrait">
+            <div class="hero__frame">
+                <x-portrait variant="hero" :alt="'Foto '.$profile['name']" />
+            </div>
+            <figcaption class="hero__badge">
+                <span class="live-links__dot" aria-hidden="true"></span>
+                {{ count($liveProjects) }} sistem sudah online
+            </figcaption>
+        </figure>
+    </div>
+</section>
+
+{{-- Contoh alur berkas TARA --}}
+<section class="flow">
+    <div class="container flow__grid">
+        <div class="flow__copy">
+            <h2>Alur yang saya rapikan: dari pengajuan sampai arsip</h2>
+            <p>Setiap berkas punya status yang jelas dan setiap peran hanya mengerjakan bagiannya. Contoh di samping diambil dari TARA, sistem administrasi perjalanan dinas yang saya bangun.</p>
+            @if ($liveProjects->isNotEmpty())
+                <x-button :href="route('portfolio.show', $liveProjects->first())" variant="gold">Baca cerita {{ $liveProjects->first()->title }}</x-button>
+            @endif
         </div>
 
         <aside class="dossier" aria-label="{{ $profile['hero_flow']['caption'] }}">
@@ -106,7 +126,7 @@
     <div class="container">
         <x-section-heading
             title="Tulisan terbaru"
-            text="Catatan belajar tentang Laravel, desain alur, dan data."
+            text="Catatan dari pekerjaan: membangun TARA dan Garuda Bersinar, urusan kebendaharaan, dan data pelaporan."
             :href="route('blog.index')"
             link-label="Semua artikel" />
 
